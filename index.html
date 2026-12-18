@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeartGlow</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: "Microsoft YaHei", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #6796a8;
+    background: linear-gradient(135deg, #eafffb, #d9f2ff, #edf7ff);
+    transition: background 0.8s ease;
+}
+
+/* 三种主题 */
+body.mint {
+    background: linear-gradient(135deg, #eafffb, #d9f2ff, #edf7ff);
+}
+
+body.lavender {
+    background: linear-gradient(135deg, #f0edff, #dfeaff, #edf4ff);
+}
+
+body.sea {
+    background: linear-gradient(135deg, #e5fff8, #d8f5f5, #dceeff);
+}
+
+.aurora {
+    position: fixed;
+    inset: -30%;
+    background:
+        radial-gradient(circle at 25% 30%, #c5fff0aa, transparent 35%),
+        radial-gradient(circle at 75% 60%, #a9dfff88, transparent 38%),
+        radial-gradient(circle at 50% 80%, #e0faffaa, transparent 35%);
+    filter: blur(35px);
+    animation: auroraMove 12s ease-in-out infinite alternate;
+    z-index: -2;
+    pointer-events: none;
+}
+
+@keyframes auroraMove {
+    from { transform: translate(-3%, -2%) scale(1); }
+    to { transform: translate(3%, 2%) scale(1.12); }
+}
+
+.container {
+    width: min(90%, 440px);
+    padding: 38px 25px;
+    text-align: center;
+    border: 1px solid #ffffffbb;
+    border-radius: 30px;
+    background: #ffffff55;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 60px #8dc9d522;
+    position: relative;
+    z-index: 1;
+}
+
+.heart {
+    width: 180px;
+    max-width: 70%;
+    margin: 0 auto 15px;
+    cursor: pointer;
+    animation: heartbeat 2s ease-in-out infinite;
+    filter: drop-shadow(0 10px 20px #83c9df66);
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.07); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.04); }
+}
+
+h1 {
+    font-size: 34px;
+    letter-spacing: 5px;
+    font-weight: 500;
+    color: #75aebe;
+}
+
+.subtitle {
+    margin-top: 15px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #8bb8c7;
+}
+
+.welcome {
+    margin-top: 13px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #78aebb;
+}
+
+.hint {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #a0bdc8;
+}
+
+.message {
+    min-height: 45px;
+    margin: 20px 0 15px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #ffffff77;
+    color: #78aebe;
+    font-size: 13px;
+    line-height: 1.8;
+    opacity: 0;
+    transition: opacity .4s;
+}
+
+.message.show {
+    opacity: 1;
+}
+
+.message-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #c7e9ee;
+    border-radius: 14px;
+    outline: none;
+    background: #ffffffaa;
+    color: #638f9e;
+    font-size: 13px;
+}
+
+input:focus {
+    border-color: #8bcbd8;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #a8e9dc, #a9dfff);
+    color: #568b9d;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px #8acbd944;
+}
+
+.clear-button {
+    background: #ffffffaa;
+    border: 1px solid #d5edf0;
+}
+
+/* 主题选择区域 */
+.theme-area {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #ffffff99;
+}
+
+.theme-title {
+    margin-bottom: 12px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #8aafbd;
+}
+
+.theme-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.theme-button {
+    flex: 1;
+    padding: 10px 5px;
+    font-size: 11px;
+    letter-spacing: 0;
+    background: #ffffff99;
+    border: 1px solid #ffffff;
+}
+
+.theme-button.active {
+    background: linear-gradient(120deg, #a8e9dc, #a9dfff);
+    border: 1px solid #ffffff;
+    box-shadow: 0 4px 12px #8acbd944;
+}
+
+.bubble {
+    position: fixed;
+    bottom: -30px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ffffff99;
+    box-shadow: 0 0 12px #ffffff;
+    animation: floatUp linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 19px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .heart {
+        width: 160px;
+    }
+
+    .theme-buttons {
+        gap: 6px;
+    }
+}
+</style>
+</head>
+
+<body class="mint">
+
+<div class="aurora"></div>
+
+<main class="container">
+
+    <div class="heart" id="heart">
+        <svg viewBox="0 0 200 190" width="100%">
+            <defs>
+                <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#c4fff0"/>
+                    <stop offset="50%" stop-color="#a6e7f4"/>
+                    <stop offset="100%" stop-color="#a8cfff"/>
+                </linearGradient>
+            </defs>
+            <path d="M100 174 C80 155 15 110 15 60 C15 5 82 0 100 48 C118 0 185 5 185 60 C185 110 120 155 100 174Z"
+                  fill="url(#heartGradient)"
+                  stroke="#ffffff"
+                  stroke-width="3"/>
+            <path d="M48 49 Q62 22 88 38"
+                  fill="none"
+                  stroke="#ffffff"
+                  stroke-width="7"
+                  stroke-linecap="round"
+                  opacity=".65"/>
+        </svg>
+    </div>
+
+    <h1>HeartGlow</h1>
+
+    <div class="subtitle">愿每一份温柔，都有回响。</div>
+
+    <div class="welcome" id="welcome">
+        欢迎来到我的小小星球 ✦
+    </div>
+
+    <div class="hint">轻轻点击爱心，收下一份温柔</div>
+
+    <div class="message" id="loveMessage">
+        每一次心动，都值得被珍藏。
+    </div>
+
+    <div class="message-box">
+        <input type="text" id="customMessage"
+               placeholder="写下一句想留下的话..." maxlength="80">
+        <button id="sendMessage">发送我的留言 ✦</button>
+        <button class="clear-button" id="clearMessage">清空留言</button>
+    </div>
+
+    <div class="theme-area">
+        <div class="theme-title">选择你喜欢的氛围</div>
+
+        <div class="theme-buttons">
+            <button class="theme-button active" data-theme="mint">
+                薄荷冰川
+            </button>
+
+            <button class="theme-button" data-theme="lavender">
+                雾蓝梦境
+            </button>
+
+            <button class="theme-button" data-theme="sea">
+                海盐清风
+            </button>
+        </div>
+    </div>
+
+</main>
+
+<script>
+const heart = document.getElementById("heart");
+const loveMessage = document.getElementById("loveMessage");
+const customMessage = document.getElementById("customMessage");
+const sendMessage = document.getElementById("sendMessage");
+const clearMessage = document.getElementById("clearMessage");
+const themeButtons = document.querySelectorAll(".theme-button");
+
+const messages = [
+    "愿你眼里有光，心中有海。",
+    "慢慢来，好事总会发生。",
+    "今天也要记得好好爱自己。",
+    "愿你的生活清透又明亮。",
+    "每一次心动，都值得被珍藏。",
+    "愿温柔的风，带来美好的消息。",
+    "你值得拥有许多闪闪发光的瞬间。"
+];
+
+function showMessage(text) {
+    loveMessage.textContent = text;
+    loveMessage.classList.add("show");
+}
+
+// 点击爱心
+heart.addEventListener("click", () => {
+    const index = Math.floor(Math.random() * messages.length);
+    showMessage(messages[index]);
+    createParticles();
+});
+
+// 发送自定义留言
+sendMessage.addEventListener("click", () => {
+    const text = customMessage.value.trim();
+
+    if (text === "") {
+        showMessage("先写下一句话，再把它送出来吧 ✦");
+        return;
+    }
+
+    showMessage(text);
+    customMessage.value = "";
+});
+
+// 回车发送
+customMessage.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        sendMessage.click();
+    }
+});
+
+// 清空留言
+clearMessage.addEventListener("click", () => {
+    loveMessage.textContent = "";
+    loveMessage.classList.remove("show");
+    customMessage.value = "";
+});
+
+// 切换主题
+themeButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        const theme = button.dataset.theme;
+
+        document.body.classList.remove("mint", "lavender", "sea");
+        document.body.classList.add(theme);
+
+        themeButtons.forEach((item) => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+    });
+});
+
+// 爱心点击星光
+function createParticles() {
+    for (let i = 0; i < 12; i++) {
+        const particle = document.createElement("span");
+
+        particle.textContent = "✦";
+        particle.style.position = "fixed";
+        particle.style.left = (45 + Math.random() * 10) + "%";
+        particle.style.top = (40 + Math.random() * 10) + "%";
+        particle.style.color = "#ffffff";
+        particle.style.fontSize = (10 + Math.random() * 12) + "px";
+        particle.style.pointerEvents = "none";
+        particle.style.zIndex = "5";
+        particle.style.transition = "all 1s ease";
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => {
+            particle.style.transform =
+                `translate(${Math.random() * 180 - 90}px, ${Math.random() * 180 - 90}px)`;
+            particle.style.opacity = "0";
+        }, 30);
+
+        setTimeout(() => particle.remove(), 1100);
+    }
+}
+
+// 漂浮气泡
+function createBubble() {
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.style.left = Math.random() * 100 + "%";
+    bubble.style.animationDuration = (6 + Math.random() * 8) + "s";
+
+    document.body.appendChild(bubble);
+
+    setTimeout(() => bubble.remove(), 14000);
+}
+
+setInterval(createBubble, 700);
+</script>
+
+</body>
+</html>
